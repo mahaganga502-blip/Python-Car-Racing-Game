@@ -1,0 +1,66 @@
+import random
+print("==============================")
+print("      CAR RACING GAME")
+print("==============================")
+score = 0
+player_position = 2
+game_over = False
+while not game_over:
+    road = ["   ", "   ", "   ", "   ", "   "]
+    enemy_position = random.randint(0, 4)
+    road[enemy_position] = " E "
+    road[player_position] = " P "
+    print("\n----------------------")
+    print("|" + "|".join(road) + "|")
+    print("----------------------")
+    print("P = Your Car")
+    print("E = Enemy Car")
+    print("Score:", score)
+    move = input("Move L (left), R (right), Q (quit): ").upper()
+    if move == "L":
+        if player_position > 0:
+            player_position -= 1
+    elif move == "R":
+        if player_position < 4:
+            player_position += 1
+    elif move == "Q":
+        print("Game exited!")
+        break
+    else:
+        print("Invalid move!")
+        continue
+    if player_position == enemy_position:
+        print("\nGAME OVER!")
+        print("Final Score:", score)
+        game_over = True
+    else:
+        score += 1
+if score > 0:
+    print("Thanks for playing!")
+
+OUTPUT:
+----------------------
+|   |   | P | E |   |
+----------------------
+P = Your Car
+E = Enemy Car
+Score: 0
+Move L (left), R (right), Q (quit): L
+
+----------------------
+|   | P |   |   |   |
+----------------------
+P = Your Car
+E = Enemy Car
+Score: 1
+Move L (left), R (right), Q (quit): R
+
+----------------------
+|   |   | P |   |   |
+----------------------
+P = Your Car
+E = Enemy Car
+Score: 2
+Move L (left), R (right), Q (quit): Q
+Game exited!
+Thanks for playing!
